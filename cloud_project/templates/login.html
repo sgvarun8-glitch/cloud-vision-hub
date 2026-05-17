@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Vision Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to top, #87CEEB, #e0f7ff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ☁️ CLOUD STYLE */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Different clouds */
+        .cloud1 { width: 120px; height: 60px; top: 50px; animation: move1 25s linear infinite; }
+        .cloud2 { width: 150px; height: 70px; top: 150px; animation: move2 35s linear infinite; }
+        .cloud3 { width: 100px; height: 50px; top: 250px; animation: move3 20s linear infinite; }
+        .cloud4 { width: 180px; height: 80px; top: 350px; animation: move4 40s linear infinite; }
+        .cloud5 { width: 130px; height: 60px; top: 450px; animation: move5 30s linear infinite; }
+        .cloud6 { width: 90px; height: 45px; top: 550px; animation: move6 18s linear infinite; }
+
+        .cloud::before {
+            width: 60%;
+            height: 100%;
+            top: -50%;
+            left: 20%;
+        }
+
+        .cloud::after {
+            width: 80%;
+            height: 120%;
+            top: -60%;
+            left: 50%;
+        }
+
+        /* Animations */
+        @keyframes move1 { 0% { left: -200px; } 100% { left: 110%; } }
+        @keyframes move2 { 0% { left: -250px; } 100% { left: 120%; } }
+        @keyframes move3 { 0% { left: -150px; } 100% { left: 105%; } }
+        @keyframes move4 { 0% { left: -300px; } 100% { left: 130%; } }
+        @keyframes move5 { 0% { left: -200px; } 100% { left: 115%; } }
+        @keyframes move6 { 0% { left: -120px; } 100% { left: 100%; } }
+
+        /* ☁️ LOGIN BOX */
+        .login-box {
+            background: rgba(255,255,255,0.3);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 1;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            margin: 10px;
+            width: 220px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #4facfe;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ☁️ CLOUDS -->
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+<div class="cloud cloud4"></div>
+<div class="cloud cloud5"></div>
+<div class="cloud cloud6"></div>
+
+<!-- ☁️ LOGIN BOX -->
+<div class="login-box">
+    <h1>☁️ Cloud Vision</h1>
+    <p>Secure Login</p>
+
+    <form action="/login" method="post">
+        <input type="text" name="cloud_id" placeholder="Cloud ID" required><br>
+        <input type="password" name="access_key" placeholder="Access Key" required><br>
+
+        <button type="submit">Login 🔐</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

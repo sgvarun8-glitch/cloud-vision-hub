@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Completed</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(to top, #4facfe, #e0f7ff);
+            text-align: center;
+        }
+
+        /* ☁️ cloud shapes */
+        .cloud {
+            width: 100px;
+            height: 50px;
+            background: white;
+            border-radius: 50px;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .cloud::before {
+            content: "";
+            width: 50px;
+            height: 50px;
+            background: white;
+            position: absolute;
+            top: -25px;
+            left: 15px;
+            border-radius: 50%;
+        }
+
+        .cloud::after {
+            content: "";
+            width: 60px;
+            height: 60px;
+            background: white;
+            position: absolute;
+            top: -30px;
+            right: 10px;
+            border-radius: 50%;
+        }
+
+        /* 🎯 card */
+        .card {
+            background: white;
+            padding: 40px;
+            margin: 100px auto;
+            width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: #007bff;
+        }
+
+        p {
+            color: #444;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ☁️ top cloud -->
+<div class="cloud"></div>
+
+<!-- 🎯 content -->
+<div class="card">
+    <h1>☁️ Cloud Vision Hub</h1>
+
+    <h2>🚀 Process Completed</h2>
+
+    <p>Your data has been processed in the cloud successfully.</p>
+
+    <p>✨ Thank you for using our system</p>
+
+    <a href="/home">
+        <button>Restart 🔄</button>
+    </a>
+</div>
+
+<!-- ☁️ bottom cloud -->
+<div class="cloud"></div>
+
+</body>
+</html>
+

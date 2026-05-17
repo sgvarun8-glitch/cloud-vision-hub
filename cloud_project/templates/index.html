@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Vision Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>☁️ Cloud Vision Hub</h1>
+    <p>Smart Image Text Extraction System</p>
+</div>
+
+<!-- Upload -->
+<div class="card">
+    <h2>Upload Image</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Upload</button>
+    </form>
+</div>
+
+<!-- Image Preview -->
+{% if image %}
+<div class="card">
+    <h2>Uploaded Image</h2>
+    <img src="{{ url_for('static', filename='uploads/' + image) }}" width="300">
+</div>
+{% endif %}
+
+<!-- Result -->
+{% if extracted_text is defined %}
+<div class="card">
+    <h2>Extraction Result</h2>
+
+    <p>{{ extracted_text }}</p>
+
+    <p><b>Status:</b> {{ status }}</p>
+    <p><b>Size:</b> {{ size }} KB</p>
+    <p><b>Type:</b> {{ type }}</p>
+
+    {% if word_count is defined %}
+    <p><b>Word Count:</b> {{ word_count }}</p>
+    {% endif %}
+
+    {% if keywords is defined %}
+    <p><b>Keywords:</b> {{ keywords }}</p>
+    {% endif %}
+
+    <a href="/download">
+        <button>Download Text</button>
+    </a>
+</div>
+{% endif %}
+
+<!-- History -->
+<h2 style="color:white;">Upload History</h2>
+
+<div class="history">
+{% for item in history %}
+    <div class="history-card">
+        <img src="{{ url_for('static', filename='uploads/' + item.filename) }}">
+
+        <p><b>Type:</b> {{ item.type }}</p>
+        <p><b>Status:</b> {{ item.status }}</p>
+
+        {% if item.time %}
+        <p><b>Time:</b> {{ item.time }}</p>
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+
+<!-- Finish -->
+<div style="margin-top:20px;">
+    <a href="/end">
+        <button>Finish 🚀</button>
+    </a>
+</div>
+
+<div class="footer">
+    ☁️ Thank you for exploring Cloud Vision Hub
+</div>
+
+</body>
+</html>

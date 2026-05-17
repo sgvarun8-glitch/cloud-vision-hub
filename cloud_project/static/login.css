@@ -1,0 +1,40 @@
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI';
+    background: linear-gradient(to top, #141e30, #243b55);
+}
+
+/* Center */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Card */
+.login-card {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* Input */
+input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+/* Button */
+button {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: #38f9d7;
+}
